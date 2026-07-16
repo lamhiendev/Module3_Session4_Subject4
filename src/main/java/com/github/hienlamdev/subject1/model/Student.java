@@ -1,5 +1,6 @@
 package com.github.hienlamdev.subject1.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -22,7 +23,7 @@ public class Student {
     private String name;
     @Column(name = "email")
     private String email;
-
+    @JsonIgnore
     @OneToMany(mappedBy = "student")
     private List<StudentEnrollment> enrollments;
 }

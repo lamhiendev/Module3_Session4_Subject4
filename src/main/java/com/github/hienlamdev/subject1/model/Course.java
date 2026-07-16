@@ -1,5 +1,6 @@
 package com.github.hienlamdev.subject1.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -21,11 +22,11 @@ public class Course {
     @Column(name = "title")
     private String title;
     @Column(name = "status")
-    private String status;
+    private CourseStatus status;
     @ManyToOne
     @JoinColumn(name = "instructor_id")
     private Instructor instructor;
-
+    @JsonIgnore
     @OneToMany(mappedBy = "course")
     private List<StudentEnrollment> enrollments;
 }

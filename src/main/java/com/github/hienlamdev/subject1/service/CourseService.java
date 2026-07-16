@@ -1,7 +1,10 @@
 package com.github.hienlamdev.subject1.service;
 
+import com.github.hienlamdev.subject1.dto.response.CourseCreateRequest;
 import com.github.hienlamdev.subject1.model.Course;
+import com.github.hienlamdev.subject1.model.Instructor;
 import com.github.hienlamdev.subject1.repository.CourseRepository;
+import com.github.hienlamdev.subject1.repository.InstructorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -10,11 +13,13 @@ import java.util.List;
 @Service
 public class CourseService {
     private final CourseRepository courseRepository;
+    private final InstructorRepository instructorRepository;
     @Autowired
-    public CourseService(CourseRepository courseRepository) {
+    public CourseService(CourseRepository courseRepository, InstructorRepository instructorRepository) {
         this.courseRepository = courseRepository;
+        this.instructorRepository = instructorRepository;
     }
-
+    @Autowired
     public List<Course> getAllCourses() {
         return courseRepository.findAll();
     }
@@ -23,14 +28,22 @@ public class CourseService {
         return courseRepository.findById(id).orElseThrow(() -> new RuntimeException("Course not found"));
     }
 
-    public Course createCourse(Course course) {
-        courseRepository.create(course);
-        return course;
+    public Course createCourse(CourseCreateRequest req) {
+        Course newCourse = new Course();
+        newCourse.setTitle(req.getTitle());
+        newCourse.setStatus(req.getStatus());
+        Instructor instructor = instructorRepository.findById(req.getInstructorId()).orElseThrow(() -> new RuntimeException("Instructor not found"));
+        newCourse.setInstructor(instructor);
+        return courseRepository.save(newCourse);
     }
 
-    public Course updateCourse(Long id, Course course) {
-        courseRepository.update(id, course);
-        return courseRepository.findById(id).orElseThrow(() -> new RuntimeException("Course not found"));
+    public Course updateCourse(Long id, CourseCreateRequest req) {
+        Course existingCourse = courseRepository.findById(id).orElseThrow(() -> new RuntimeException("Course not found"));
+        existingCourse.setTitle(req.getTitle());
+        existingCourse.setStatus(req.getStatus());
+        Instructor instructor = instructorRepository.findById(req.getInstructorId()).orElseThrow(() -> new RuntimeException("Instructor not found"));
+        existingCourse.setInstructor(instructor);
+        return courseRepository.save(existingCourse);
     }
 
     public Course deleteCourseById(Long id) {

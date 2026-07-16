@@ -2,6 +2,7 @@ package com.github.hienlamdev.subject1.controller;
 
 
 import com.github.hienlamdev.subject1.dto.response.ApiResponse;
+import com.github.hienlamdev.subject1.dto.response.CourseCreateRequest;
 import com.github.hienlamdev.subject1.model.Course;
 import com.github.hienlamdev.subject1.service.CourseService;
 import org.springframework.http.HttpStatus;
@@ -38,18 +39,17 @@ public class CourseController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Course>> createCourse(@RequestBody Course course) {
-        Course createdCourse = courseService.createCourse(course);
-        ApiResponse<Course> response = new ApiResponse<>(true, "Course created successfully", createdCourse);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response); // 201 Created
+    public ResponseEntity<ApiResponse<Course>> createCourse(@RequestBody CourseCreateRequest request) {
+        Course createdCourse = courseService.createCourse(request);
+        return new ResponseEntity<>(new ApiResponse<>(true, "Course created successfully", createdCourse), HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<Course>> updateCourse(@PathVariable Long id, @RequestBody Course course) {
+    public ResponseEntity<ApiResponse<Course>> updateCourse(@PathVariable Long id, @RequestBody CourseCreateRequest request) {
        try {
-            return ResponseEntity.ok(new ApiResponse<>(true, "Course updated successfully", courseService.updateCourse(id, course)));
+            return new ResponseEntity<>(new ApiResponse<>(true, "Course updated successfully", courseService.updateCourse(id, request)), HttpStatus.OK);
        } catch (RuntimeException e) {
-            return ResponseEntity.status(404).body(new ApiResponse<>(false, e.getMessage(), null)); // 404 Not Found
+            return new ResponseEntity<>(new ApiResponse<>(false, e.getMessage(), null), HttpStatus.NOT_FOUND);
        }
     }
 

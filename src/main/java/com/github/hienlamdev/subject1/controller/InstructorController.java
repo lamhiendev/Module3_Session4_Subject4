@@ -5,6 +5,7 @@ import com.github.hienlamdev.subject1.dto.response.InstructorCreateRequest;
 import com.github.hienlamdev.subject1.model.Instructor;
 import com.github.hienlamdev.subject1.service.InstructorService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,8 +38,11 @@ public class InstructorController {
     @PostMapping
     public ResponseEntity<ApiResponse<Instructor>> createInstructor(@RequestBody InstructorCreateRequest req) {
         Instructor createdInstructor = instructorService.createInstructor(req);
-        ApiResponse<Instructor> response = new ApiResponse<>(true, "Instructor created successfully", createdInstructor);
-        return ResponseEntity.status(201).body(response);
+        return new ResponseEntity<>(new ApiResponse<>(
+                true,
+                "Create Instructor success",
+                createdInstructor
+        ), HttpStatus.CREATED);
     }
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<Instructor>> updateInstructor(@PathVariable long id, @RequestBody InstructorCreateRequest req) {

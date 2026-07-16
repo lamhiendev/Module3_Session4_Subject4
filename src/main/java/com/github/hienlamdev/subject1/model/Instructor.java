@@ -1,5 +1,6 @@
 package com.github.hienlamdev.subject1.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.type.format.jakartajson.JakartaJsonIntegration;
@@ -20,7 +21,7 @@ public class Instructor {
     private String name;
     @Column(name = "email")
     private String email;
-
+    @JsonIgnore
     @OneToMany(mappedBy = "instructor")
     private List<Course> courses;
 }
